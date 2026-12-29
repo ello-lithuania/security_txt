@@ -63,7 +63,8 @@ security_txt_findings(Text, Findings, Options) :-
     findall(finding(N, Problem),
             ( problem(Fields, Now, N, Problem)
             ; member(N-Line, Lines),
-              parse_line(Line, bad),
+              parse_line(Line, Kind),
+              Kind == bad,
               Problem = bad_line(Line)
             ),
             Findings0),
